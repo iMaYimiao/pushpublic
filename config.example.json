@@ -1,0 +1,117 @@
+{
+  "_说明": "这是配置模板。复制一份改名为 config.json，填上你自己的凭据即可（config.json 已在 .gitignore 里，不会被提交/同步出去）。",
+  "_各平台上传页地址": "平台改版时只需在这里更新 uploadUrl；字段选择器在 src/platforms.mjs 里按平台分块。",
+
+  "accounts": [
+    {
+      "key": "main",
+      "label": "主号",
+      "platforms": ["xiaohongshu", "douyin", "shipinhao", "youtube", "bilibili", "x"],
+      "profile": "main",
+      "identity": {}
+    }
+  ],
+  "profileDir": ".session",
+
+  "wechat": {
+    "_说明": "公众号发布配置。accessToken 自动缓存到 .session/wechat_token.json。customCssPath = Obsidian 里那套公众号排版样式文件（custom.css）的真实路径；留空则用代码里的默认路径，读不到会告警。",
+    "enabled": true,
+    "appid": "你的公众号 appid（mp.weixin.qq.com → 设置与开发 → 开发者ID）",
+    "secret": "你的公众号 secret",
+    "accountName": "作者名",
+    "defaultCover": "99-Archive/attachments/cover001.png",
+    "customCssPath": ""
+  },
+
+  "bilibili": {
+    "_说明": "B站 API 配置（需企业认证）。没有企业认证可改用 platforms.bilibili 的浏览器方式。",
+    "enabled": false,
+    "name": "哔哩哔哩",
+    "client_id": "your_client_id",
+    "client_secret": "your_client_secret"
+  },
+
+  "youtube_api": {
+    "_说明": "YouTube 草稿（纯 API）。Google Cloud Console 拿 OAuth 凭据；token 自动缓存到 .session/youtube_token.json。",
+    "enabled": true,
+    "name": "YouTube",
+    "client_id": "你的 Google OAuth client id",
+    "client_secret": "你的 Google OAuth client secret"
+  },
+
+  "feedback": {
+    "_说明": "发布后数据回环（fetch-feedback）的账号定位。youtubeChannel=频道@handle 或 UC channelId；xiaohongshuAccounts 的 uid 用 npm run fetch-feedback -- --xhs-whoami 在 Chrome 登录该账号后获取。",
+    "youtubeChannel": "@你的频道handle",
+    "xiaohongshuAccounts": [
+      { "name": "主号", "uid": "待补：Chrome 登录该账号后跑 --xhs-whoami" }
+    ]
+  },
+
+  "platforms": {
+    "xiaohongshu": {
+      "enabled": true,
+      "name": "小红书",
+      "loginUrl": "https://creator.xiaohongshu.com/login",
+      "uploadUrl": "https://creator.xiaohongshu.com/publish/publish?source=official&from=menu"
+    },
+    "douyin": {
+      "enabled": true,
+      "name": "抖音",
+      "loginUrl": "https://creator.douyin.com/",
+      "uploadUrl": "https://creator.douyin.com/creator-micro/content/upload"
+    },
+    "shipinhao": {
+      "enabled": true,
+      "name": "视频号",
+      "loginUrl": "https://channels.weixin.qq.com/login.html",
+      "uploadUrl": "https://channels.weixin.qq.com/platform/post/create"
+    },
+    "youtube": {
+      "enabled": true,
+      "name": "YouTube",
+      "loginUrl": "https://accounts.google.com/",
+      "uploadUrl": "https://www.youtube.com/upload"
+    },
+    "bilibili": {
+      "enabled": true,
+      "name": "哔哩哔哩",
+      "loginUrl": "https://member.bilibili.com/platform/upload/video",
+      "uploadUrl": "https://member.bilibili.com/platform/upload/video"
+    },
+    "x": {
+      "enabled": true,
+      "name": "X (Twitter)",
+      "loginUrl": "https://x.com/login",
+      "uploadUrl": "https://x.com/compose/post"
+    },
+    "tiktok": {
+      "enabled": false,
+      "_说明": "国内网络不可达，需代理环境；默认关闭，UI 里可按需启用。",
+      "name": "TikTok",
+      "loginUrl": "https://www.tiktok.com/login",
+      "uploadUrl": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    "instagram": {
+      "enabled": false,
+      "_说明": "无直传 URL，适配器在 IG 首页点创建按钮。需代理环境，默认关闭。",
+      "name": "Instagram",
+      "loginUrl": "https://www.instagram.com/accounts/login/",
+      "uploadUrl": "https://www.instagram.com/"
+    }
+  },
+
+  "profiles": [
+    {
+      "key": "main",
+      "label": "示例账号",
+      "aliases": ["示例账号", "Bitmain", "示例账号Bitmain", "BitMa", "main"],
+      "_说明": "投资/身份垂类主品牌线。各平台昵称可能略有差异，都算这条线。"
+    },
+    {
+      "key": "yimiaoai",
+      "label": "示例账号B",
+      "aliases": ["示例账号B", "示例账号AI", "example-b"],
+      "_说明": "AI 实战分享账号线，与示例账号完全分开。"
+    }
+  ]
+}

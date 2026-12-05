@@ -1,0 +1,26 @@
+{
+  "name": "pushpublic",
+  "version": "1.0.0",
+  "description": "多平台发布助手：半自动把视频分发到小红书 / 抖音 / 视频号 / B站 / YouTube / X，并把 Markdown 文章推到公众号草稿箱。发布按钮永远由人点。",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "login": "node src/login.mjs",
+    "publish": "node src/publish.mjs",
+    "publish-draft": "node src/publish_draft.mjs",
+    "publish-article": "node src/publish_article.mjs",
+    "fetch-feedback": "node src/fetch_feedback.mjs",
+    "youtube-login": "node src/youtube_api.mjs --auth",
+    "dashboard": "node src/server.mjs",
+    "setup": "node src/setup.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "juice": "^12.1.1",
+    "marked": "^18.0.0",
+    "playwright": "^1.48.0",
+    "sharp": "^0.35.4"
+  }
+}

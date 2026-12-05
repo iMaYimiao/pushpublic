@@ -1,0 +1,14 @@
+{
+  "wechat": {
+    "appid": "<在此填入>",
+    "secret": "<在此填入>"
+  },
+  "bilibili": {
+    "client_id": "<在此填入>",
+    "client_secret": "<在此填入>"
+  },
+  "youtube_api": {
+    "client_id": "<在此填入>",
+    "client_secret": "<在此填入>"
+  }
+}

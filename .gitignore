@@ -1,0 +1,20 @@
+# 依赖
+node_modules/
+
+# 浏览器登录态与 token 缓存（绝不入库）
+.session/
+
+# 控制台拖拽上传落盘
+uploads/
+
+# 本机真实凭据
+config.local.json
+
+# 冒烟/临时产物
+content/_smoke-*/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.log

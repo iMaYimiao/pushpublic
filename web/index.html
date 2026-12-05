@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布控制台 · 示例账号</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23d95c00'/><text x='50' y='70' font-size='52' text-anchor='middle' fill='white'>发</text></svg>">
+<style>
+:root {
+  --accent:#d95c00; --accent-deep:#b84c00; --accent-weak:#fff4ea; --accent-line:#f0c9a8;
+  --bg:#f5f3ef; --card:#ffffff; --line:#e7e2da; --line-strong:#d9d3c9;
+  --text:#28231d; --dim:#8a8378;
+  --ok:#1a7f37; --warn:#a8770a; --err:#c0392b;
+}
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.7 "Hiragino Sans GB","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+
+/* ── 顶栏 ── */
+header { display:flex; align-items:center; gap:14px; padding:16px 28px 0; max-width:1240px; margin:0 auto; }
+h1 { font-size:19px; margin:0; letter-spacing:.5px; }
+h1 b { color:var(--accent); }
+#srv { margin-left:auto; font-size:12px; color:var(--dim); background:#fff; border:1px solid var(--line); padding:3px 12px; border-radius:99px; }
+#srv::before { content:'● '; color:var(--ok); font-size:9px; }
+
+.redline { max-width:1240px; margin:12px auto 0; padding:8px 14px 8px 12px; border-left:4px solid var(--err); background:#fdf3ef; color:#8c3423; border-radius:0 10px 10px 0; font-size:12.5px; }
+
+/* ── 标签页（segmented 分段器）── */
+.tabs { display:flex; gap:4px; background:#ece8e1; border-radius:12px; padding:4px; margin:14px auto 16px; max-width:1240px; }
+.tab { flex:0 0 auto; padding:7px 26px; font-weight:600; font-size:14px; border:none; background:transparent; border-radius:9px; color:var(--dim); }
+.tab:hover { color:var(--text); background:transparent; border-color:transparent; }
+.tab.act { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(40,35,29,.14); }
+
+main { max-width:1240px; margin:0 auto; padding:0 28px 70px; }
+.cols { display:grid; grid-template-columns:10fr 11fr; gap:18px; align-items:start; }
+.col { min-width:0; }
+
+section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px 16px; margin-bottom:18px; box-shadow:0 1px 3px rgba(40,35,29,.04); }
+h2 { font-size:14.5px; margin:0 0 14px; color:var(--text); }
+
+label.f { display:block; font-size:12px; color:var(--dim); margin:10px 0 4px; }
+input[type=text], textarea, select { width:100%; padding:8px 11px; border:1px solid var(--line-strong); border-radius:9px; font:inherit; background:#fff; color:var(--text); transition:border-color .15s, box-shadow .15s; }
+input[type=text]:focus, textarea:focus, select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(217,92,0,.13); }
+input[type=checkbox] { width:16px; height:16px; accent-color:var(--accent); cursor:pointer; flex:none; }
+textarea { min-height:96px; resize:vertical; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+
+.drop { border:1.5px dashed var(--line-strong); border-radius:11px; padding:16px 12px; text-align:center; color:var(--dim); font-size:13px; cursor:pointer; transition:.15s; background:#fbfaf7; }
+.drop:hover { border-color:var(--accent); color:var(--accent); }
+.drop.on { border-color:var(--accent); color:var(--accent); background:var(--accent-weak); }
+
+/* ── 平台行 ── */
+.row { display:flex; align-items:center; gap:10px; padding:10px 8px; border-bottom:1px solid #f2eee8; flex-wrap:wrap; border-radius:8px; }
+.row:hover { background:#fbf9f5; }
+.row:last-child { border-bottom:none; }
+.row .nm { font-weight:600; min-width:64px; }
+.row.disabled { opacity:.45; }
+
+.chip { font-size:12px; border:1px solid var(--line-strong); border-radius:99px; padding:2.5px 11px; cursor:pointer; color:var(--dim); user-select:none; display:inline-flex; align-items:center; gap:6px; background:#fff; transition:.15s; }
+.chip:hover { border-color:var(--accent); }
+.dot { width:7px; height:7px; border-radius:50%; background:#c9c4bc; flex:none; }
+.dot.logged { background:var(--ok); } .dot.out { background:var(--err); }
+.dot.probing { background:var(--warn); animation:blink 1s infinite; } .dot.unknown { background:#c9c4bc; }
+@keyframes blink { 50% { opacity:.3; } }
+.chip.act { border-color:var(--accent); color:var(--accent); background:var(--accent-weak); font-weight:600; }
+.pk-main { box-shadow:inset 3px 0 0 #d95c00; padding-left:12px; }
+.pk-yimiaoai { box-shadow:inset 3px 0 0 #1e6bb8; padding-left:12px; }
+.pk-none { box-shadow:inset 3px 0 0 #c9c4bc; padding-left:12px; }
+
+.badge { font-size:11px; border-radius:6px; padding:1px 8px; background:#f1ede7; color:var(--dim); white-space:nowrap; }
+.mode { width:auto; padding:4px 8px; font-size:13px; border-radius:7px; border:1px solid var(--line-strong); background:#fff; }
+
+button { font:inherit; border:1px solid var(--line-strong); background:#fff; border-radius:9px; padding:8px 18px; cursor:pointer; color:var(--text); transition:.15s; }
+button:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-weak); }
+button.has-ovr, button.act { border-color:var(--accent); color:var(--accent); background:var(--accent-weak); font-weight:600; }
+button.go { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; padding:9px 28px; }
+button.go:hover { background:var(--accent-deep); color:#fff; }
+
+.ovr { width:100%; padding:10px 12px; border:1px solid var(--accent-line); border-radius:10px; background:#fffdf9; margin:4px 0 6px; }
+.ovr textarea { min-height:60px; margin-top:6px; }
+
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:14px; }
+.card { border:1px solid var(--line); border-left-width:3px; border-radius:10px; padding:12px 14px; font-size:13px; background:#fff; }
+.card.st-ok { border-left-color:var(--ok); }
+.card.st-err { border-left-color:var(--err); }
+.card.st-warn { border-left-color:var(--warn); }
+.card.st-wait { border-left-color:var(--accent); }
+.card .st { font-weight:600; }
+.card .evt { max-height:120px; overflow:auto; color:var(--dim); font-size:12px; margin-top:6px; white-space:pre-wrap; background:#fbfaf7; border-radius:7px; padding:6px 8px; }
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.wait{color:var(--accent)}
+.paste { display:flex; gap:8px; margin-top:8px; }
+.paste input { flex:1; font-size:12px; }
+pre#pv { background:#2b2620; color:#ece5da; padding:14px; border-radius:10px; font-size:12px; overflow:auto; max-height:340px; }
+.xhs-warn { color:var(--err); font-size:12px; }
+small.tip { color:var(--dim); }
+
+.toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
+.hint { font-size:12px; color:var(--dim); margin:2px 2px 12px; }
+.runbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+#covGrid img { border-radius:7px; border:1px solid var(--line); }
+
+details { border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:#fbfaf7; }
+details[open] { background:#fffdf9; }
+details summary { cursor:pointer; }
+details summary::marker { color:var(--accent); }
+
+::-webkit-scrollbar { width:8px; height:8px; }
+::-webkit-scrollbar-thumb { background:#d9d3c9; border-radius:99px; }
+@media (max-width:1080px){
+  .cols { grid-template-columns:1fr; }
+  header, main { padding-left:16px; padding-right:16px; }
+  .tabs { margin-left:16px; margin-right:16px; }
+  .redline { margin-left:16px; margin-right:16px; }
+}
+</style>
+<style id="consoleX">
+section{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(50,42,30,.05),0 8px 24px -12px rgba(50,42,30,.18)!important;padding:18px 20px!important;margin-bottom:16px!important;}
+section h2{font-size:13px!important;font-weight:700!important;color:#3a352d!important;margin:0 0 14px!important;display:flex;align-items:center;gap:8px;}
+input[type=text],textarea,select{border:1px solid var(--line)!important;border-radius:10px!important;padding:10px 12px!important;font-size:14px!important;background:#fff!important;}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(217,92,0,.1)!important;outline:none!important;}
+button{font-family:inherit;}
+button.go{background:linear-gradient(135deg,#d95c00,#e8741f)!important;color:#fff!important;border:none!important;border-radius:10px!important;font-weight:700!important;padding:10px 20px!important;box-shadow:0 6px 16px -8px rgba(217,92,0,.6)!important;}
+#btnMdPv,#btnPv,#btnCovers,#btnLogin,#btnProbe{background:#fff!important;border:1px solid var(--line)!important;color:#3a352d!important;border-radius:9px!important;}
+#btnArtRun{background:linear-gradient(135deg,#d95c00,#e8741f)!important;color:#fff!important;border:none!important;border-radius:10px!important;font-weight:700!important;}
+.card{border-radius:12px!important;background:#fff!important;border:1px solid var(--line)!important;}
+.drop{border:1px dashed var(--line-strong)!important;border-radius:10px!important;background:#fffdf8!important;}
+.chip{border-radius:8px!important;}
+.tip{color:var(--dim)!important;}
+#panel-article .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:20px!important;}
+</style>
+<style id="vidPolish">
+#panel-video .row .rowmore{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;padding:2px 8px;cursor:pointer;color:var(--dim)}
+#panel-video .row:not(.expanded) .accts .chip:not(.act){display:none}
+#panel-video .row:not(.expanded) .ovrbtn{display:none}
+#covGrid{min-height:76px}
+#covGrid:empty::before{content:'生成后在此预览各平台封面变体（缩略图）';color:var(--dim);font-size:12px;align-self:center}
+#panel-video .row.row-out{opacity:.55}
+</style>
+</head>
+<body>
+<header><h1><b>发布控制台</b> · pushpublic</h1><span id="srv">连接中…</span></header>
+<div class="redline" id="redline">红线：系统只上传 / 填单 / 存草稿，最终【发布】必须你人工点击。未勾选的平台完全不碰。</div>
+
+<div class="tabs">
+  <button class="tab act" data-p="instant">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>图文创作
+  </button>
+  <button class="tab" data-p="imagepost">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>图片贴图
+  </button>
+  <button class="tab" data-p="article">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>文章发布
+  </button>
+  <button class="tab" data-p="video">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>视频发布
+  </button>
+</div>
+<main>
+<div id="panel-instant">
+  <iframe id="instantFrame" src="/instant?embed=1" title="图文卡片工作台" style="width:100%;height:calc(100vh - 150px);min-height:780px;border:0;border-radius:12px;background:#f5f3ef;display:block;"></iframe>
+</div>
+<div id="panel-video" style="display:none">
+<div class="cols">
+<div class="col">
+<section><h2>① 素材</h2>
+  <div class="grid2">
+    <div>
+      <label class="f">视频（拖拽上传，或直接粘贴本机绝对路径）</label>
+      <div class="drop" id="dzV">拖视频到此处上传，或点击选择</div>
+      <input type="text" id="vidPath" placeholder="/Users/…/video.mp4">
+      <div><small class="tip" id="vidStat"></small></div>
+    </div>
+    <div>
+      <label class="f">封面：只需传 3:4 / 16:9，自动生成各平台比例变体</label>
+      <div class="grid2">
+        <div><div class="drop" id="dzC34">3:4 竖版</div><small class="tip" id="c34s"></small></div>
+        <div><div class="drop" id="dzC16">16:9 横版</div><small class="tip" id="c16s"></small></div>
+      </div>
+      <div style="margin-top:10px"><button id="btnCovers">生成各平台封面变体</button> <small class="tip" id="covStat"></small></div>
+      <div id="covGrid" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section><h2>② 主文案（自动铺到各平台，可在 ③ 逐平台覆盖）</h2>
+  <div class="grid2">
+    <div>
+      <label class="f">标题</label><input type="text" id="mTitle">
+      <label class="f">标签（空格分隔；YouTube 用，其他平台请写进正文）</label><input type="text" id="mTags" placeholder="海外身份 移民">
+    </div>
+    <div>
+      <label class="f">正文 / 简介</label><textarea id="mBody"></textarea>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="col">
+<section><h2>③ 平台 × 账号（勾选 = 参与本次发布）</h2>
+  <div class="toolbar">
+    <select id="loginAcc" style="width:auto"></select>
+    <button id="btnLogin">打开登录页</button>
+    <button id="btnProbe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>身份检测</button>
+    <small class="tip" id="probeStat"></small>
+  </div>
+  <div class="hint"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);vertical-align:1px;margin-right:4px;"></span>已登录（显示平台昵称） ｜ <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--err);vertical-align:1px;margin-right:4px;"></span>未登录，<b>点红色胶囊直接去扫码</b> ｜ 新账号用下方向导创建</div>
+  <details id="wzWrap" style="margin-bottom:10px;font-size:13px"><summary style="cursor:pointer;color:var(--accent);font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>新增账号（引导：起名 → 选系列 → 扫码 → 自动记住身份）</summary>
+    <div id="wz1" style="margin-top:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="wzKey" placeholder="账号 key（如 yimiaoai_dy）" style="width:190px">
+        <input type="text" id="wzLabel" placeholder="显示名（如 示例账号B·抖音号）" style="width:200px">
+      </div>
+      <div style="margin-top:8px">所属系列：<select id="wzProfile" style="width:auto"></select>
+        <button id="btnAddProfile" style="font-size:12px;padding:3px 10px">＋新建系列</button>
+        <small class="tip">同一系列=同一性质（如各平台都叫示例账号/或略有差异），不同系列互相分开</small></div>
+      <div style="margin-top:8px">绑定平台：<span id="wzPlats"></span></div>
+      <div style="margin-top:10px"><button class="go" id="btnWzCreate" style="font-size:13px;padding:6px 18px">创建账号并开始扫码登录 →</button></div>
+    </div>
+    <div id="wz2" style="display:none;margin-top:8px">
+      <div class="tip">对每个平台：<b>打开登录页</b> → 在弹出浏览器里<b>扫码</b> → 系统每 6 秒自动检测，认出昵称后会<b>记住</b>并校验是否属于所选系列（<b>扫错号会红字提醒</b>）。</div>
+      <div id="wzSteps" style="margin-top:8px"></div>
+      <button id="btnWzFinish" style="margin-top:8px">完成</button>
+    </div>
+  </details>
+  <details style="font-size:13px;margin-bottom:4px"><summary style="cursor:pointer;color:var(--dim)">账号列表 / 删除</summary>
+    <div id="acctList" class="tip" style="margin-top:6px"></div>
+    <div style="margin-top:6px">删除：<select id="delAcc" style="width:auto"></select><button id="btnAcctDel" style="font-size:12px;padding:2px 10px">删除（保留登录态目录）</button></div>
+  </details>
+  <div id="rows"></div>
+</section>
+
+<section><h2>④ 预览 · 运行 · 回填</h2>
+  <div class="runbar">
+    <label class="f" style="margin:0">落盘 slug：</label><input type="text" id="slug" style="width:280px">
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;color:var(--dim)">高级：预览 payload</summary><button id="btnPv">预览 payload</button></details>
+    <button class="go" id="btnRun">开始分发</button>
+    <small class="tip" id="runStat"></small>
+  </div>
+  <pre id="pv" style="display:none"></pre>
+  <div class="cards" id="cards"></div>
+</section>
+</div>
+</div>
+</div>
+
+<div id="panel-imagepost" style="display:none">
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>① 粘贴 / 上传图片</h2>
+        <div id="ipDrop" class="drop" style="min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.7">点击选择图片，或按 Ctrl / Cmd + V 直接粘贴<br>也可以把图片拖拽到这里</div>
+        <input type="file" id="ipFile" accept="image/*" multiple style="display:none">
+        <div id="ipThumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+        <small class="tip" id="ipStat"></small>
+      </section>
+    </div>
+    <div class="col">
+      <section>
+        <h2>② 文案 &amp; 目标平台</h2>
+        <label class="f">标题（贴图号标题）</label>
+        <input type="text" id="ipTitle" placeholder="例如：BEN NOTE · 红利增强票据 22%">
+        <label class="f">正文 / 配文</label>
+        <textarea id="ipBody" style="min-height:86px" placeholder="贴图号正文 / 推文文案"></textarea>
+        <label class="f">发布到</label>
+        <div style="display:flex;gap:18px;align-items:center;font-size:13px">
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="ipPlatWechat" checked> 微信公众号 · 贴图号</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="ipPlatX" checked> X (Twitter)</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="ipPlatDouyin"> 抖音图文</label>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button id="ipRun" class="go">发布贴图 →</button>
+          <button id="ipSave" style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-weight:600;color:#3a352d;cursor:pointer">保存草稿</button>
+          <button id="ipDraftsBtn" style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-weight:600;color:#3a352d;cursor:pointer">草稿箱</button>
+          <small class="tip" id="ipStatus"></small>
+        </div>
+        <div id="ipResult" style="margin-top:10px;font-size:12.5px;color:var(--dim);white-space:pre-wrap"></div>
+        <div id="ipDraftsBox" style="display:none;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px"></div>
+        <div class="tip" style="margin-top:8px">红线：公众号只建「图片消息草稿」，需你到后台人工点发布；X 用已登录账号。</div>
+        <div class="tip" id="ipMyIP" style="margin-top:6px"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="panel-videoph" style="display:none">
+  <div class="cols"><div class="col">
+    <section style="text-align:center;padding:56px 24px;">
+      <h2 style="justify-content:center;">视频发布 · 敬请期待</h2>
+      <p class="tip" style="margin-top:10px;font-size:13px;">视频分发将在此基础上接入（复用现有视频引擎），暂未开放。</p>
+    </section>
+  </div></div>
+</div>
+<div id="panel-article" style="display:none">
+<div class="cols">
+<div class="col">
+<section><h2>① 文章 Markdown</h2>
+  <div class="drop" id="dzMd">Obsidian 里右键文件 →「拷贝路径」，粘贴到下方</div>
+  <input type="text" id="mdPath" placeholder="/Users/…/xxx.md" style="margin-top:8px">
+  <label class="f">落盘 slug（发布记录目录名，留空自动取文件名）</label>
+  <input type="text" id="artSlug" placeholder="如 2026-09-12-CRS解读">
+  <div style="margin-top:8px"><button id="btnMdPv">解析预览</button> <small class="tip" id="mdPv"></small></div>
+</section>
+</div>
+<div class="col">
+<section><h2>② 目标平台（文章）</h2>
+  <div id="arows"></div>
+  <div class="tip" style="margin-top:6px">公众号=API 直进草稿箱；小红书/抖音/X=自动填单后<b>你人工点发布</b>（红线同样生效）。小红书图文/抖音图文需要 md 里有本地图片。</div>
+</section>
+<section><h2>③ 执行</h2>
+  <button class="go" id="btnArtRun">开始发布文章</button>
+  <small class="tip" id="artStat"></small>
+  <div class="cards" id="acards"></div>
+</section>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+let S=null, rows={}, covers={r34:'',r169:''}, coverMap={}, curJob=null, identities={}, lastRunPP={}, curCards='cards', artRows={}, lastRunSlug='', lastRunJobId='';
+const $=s=>document.querySelector(s);
+
+async function api(path, opt){ const r=await fetch(path,opt); return r.json(); }
+
+function splitTags(s){ return (s||'').split(/[,，\s]+/).map(t=>t.replace(/^#/,'').trim()).filter(Boolean); }
+
+// 发布前自检：把所有会导致跳过/失败的问题一次列出来，而不是点了执行才逐个报错
+function collectProblems(sel, pp, needVideo){
+  const probs=[];
+  if(needVideo && !($('#vidPath').value.trim()||covers.v)) probs.push('• 未提供视频文件');
+  for(const s of sel){
+    const nm=(S.platforms.find(p=>p.id===s.platform)||{}).name||s.platform;
+    if(pp && !pp[s.platform]) probs.push('• '+nm+'：无文案，执行时将跳过');
+    if(identities[s.platform+':'+s.account]?.status==='out') probs.push('• '+nm+' @'+s.account+'：未登录（先扫码或取消勾选）');
+  }
+  return probs;
+}
+
+function buildPerPlatform(){
+  const t=$('#mTitle').value.trim(), b=$('#mBody').value.trim(), tg=splitTags($('#mTags').value);
+  const pp={};
+  for(const [id,row] of Object.entries(rows)){
+    const ov=row.ovr||{};
+    const it=(ov.title??t), ib=(ov.body??b);
+    if(!it && !ib) { pp[id]=null; continue; }
+    if(id==='youtube') pp[id]={title:it, description:ib, tags:(ov.tags!=null?splitTags(ov.tags):tg)};
+    else if(id==='x') pp[id]={text:(ov.body!=null?ov.body:[it,ib].filter(Boolean).join('\n\n'))};
+    else pp[id]={title:it, body:ib};
+    if(pp[id]&&ov.tags!=null&&id!=='youtube'&&id!=='x'){ pp[id].body += '\n\n'+splitTags(ov.tags).map(x=>'#'+x).join(' '); pp[id].body=pp[id].body.trim(); }
+    else if(pp[id]&&id!=='youtube'&&id!=='x'&&tg.length&&ov.tags==null&&$('#appendTags').checked){
+      pp[id].body += '\n\n'+tg.map(x=>'#'+x).join(' '); pp[id].body=pp[id].body.trim();
+    }
+  }
+  return pp;
+}
+
+async function boot(){
+  S=await api('/api/state');
+  $('#srv').textContent=`已连接 127.0.0.1:${S.port}`;
+  $('#redline').textContent='⚠ '+S.redline;
+  const sel=$('#loginAcc'); sel.innerHTML='';
+  for(const a of S.accounts){ const o=document.createElement('option'); o.value=a.key; o.textContent=a.label; sel.appendChild(o); }
+  const box=$('#rows'); box.innerHTML='';
+  for(const pf of S.platforms){
+    rows[pf.id]={checked:false, accounts:new Set(['main']), mode:'fill', ovr:null, open:false};
+    const d=document.createElement('div'); d.className='row'+(pf.enabled&&pf.hasAdapter?'':' disabled'); d.id='row-'+pf.id;
+    const lim=S.limits.title[pf.id]?`<span class="badge">标题≤${S.limits.title[pf.id]}字</span>`:'';
+    const api_=pf.id==='youtube'&&S.youtubeApi?'<span class="badge">草稿=API路线</span>':'';
+    const xr=pf.id==='xiaohongshu'?'<span class="xhs-warn">⚠ 官方风控：低频+人工点击</span>':'';
+    const modeOpts=pf.hasAdapter?`<select class="mode"><option value="fill">填单-人工发布</option><option value="draft">自动存草稿</option></select>`:'';
+    d.innerHTML=`<input type="checkbox" class="ck" ${pf.enabled&&pf.hasAdapter?'':'disabled'}>
+      <span class="nm">${pf.name}</span>${lim}${api_}${xr}${modeOpts}
+      <span class="accts"></span>
+      <button class="rowmore" title="展开/收起账号与文案">▾</button>
+      <button class="ovrbtn" style="font-size:12px;padding:2px 10px">✎文案</button>`;
+    const accts=d.querySelector('.accts');
+    for(const a of S.accounts.filter(a=>a.platforms.includes(pf.id))){
+      const c=document.createElement('span'); c.className='chip pk-'+(a.profile||'none')+(a.key==='main'?' act':'');
+      c.id='chip-'+pf.id+'-'+a.key;
+      c.innerHTML=`<span class="dot"></span><span class="nm2">${a.label||a.key}</span>`;
+      c.onclick=()=>{
+        const idn=identities[pf.id+':'+a.key];
+        if(idn && idn.status==='out' && confirm('「'+((S.platforms.find(p=>p.id===pf.id)||{}).name||pf.id)+'」该账号未登录——现在打开扫码页吗？\n（取消 = 仍然勾选，稍后再登录）')){ quickLogin(a.key,pf.id); return; }
+        const r=rows[pf.id]; if(r.accounts.has(a.key)){ if(r.accounts.size>1) r.accounts.delete(a.key); else return; c.classList.remove('act'); } else { r.accounts.add(a.key); c.classList.add('act'); }
+      };
+      accts.appendChild(c);
+    }
+    d.querySelector('.ck').onchange=(e)=>rows[pf.id].checked=e.target.checked;
+    const ms=d.querySelector('.mode'); if(ms) ms.onchange=(e)=>rows[pf.id].mode=e.target.value;
+    d.querySelector('.ovrbtn').onclick=()=>toggleOvr(pf.id,d);
+    const _rm=d.querySelector('.rowmore'); if(_rm) _rm.onclick=()=>{ const ex=d.classList.toggle('expanded'); _rm.textContent=ex?'▴':'▾'; };
+    box.appendChild(d);
+    const od=document.createElement('div'); od.className='ovr'; od.id='ovr-'+pf.id; od.style.display='none';
+    od.innerHTML=`<div style="font-size:12px;color:var(--dim)">留空 = 跟随主文案</div>
+      <input type="text" placeholder="本平台标题" data-f="title">
+      <textarea placeholder="本平台正文" data-f="body"></textarea>
+      <input type="text" placeholder="本平台标签（空格分隔，自动加#）" data-f="tags">`;
+    box.appendChild(od);
+    od.querySelectorAll('[data-f]').forEach(el=>el.oninput=()=>{
+      const r=rows[pf.id]; r.ovr=r.ovr||{}; r.ovr[el.dataset.f]=el.value;
+      const has=Object.values(r.ovr).some(v=>String(v||'').trim());
+      const b=d.querySelector('.ovrbtn'); b.classList.toggle('has-ovr',has); b.textContent=has?'✎已覆盖':'✎文案';
+    });
+  }
+  const t=document.createElement('span');
+  $('#appendTags')||appendAppend();
+  function appendAppend(){ const w=document.createElement('label'); w.style.cssText='font-size:12px;color:var(--dim);margin-left:8px';
+    w.innerHTML='<input type="checkbox" id="appendTags" checked> 主标签自动追加到短视频平台正文尾'; $('#mTags').parentElement.appendChild(w); }
+  autoSlug();
+  identities={};
+  for(const a of S.accounts) for(const [pf,idn] of Object.entries(a.identity||{})) identities[pf+':'+a.key]={status:'logged',name:idn.name,persisted:true};
+  try{ Object.assign(identities,(await api('/api/identities')).identities||{}); }catch{}
+  paintAllChips();
+  buildWizard();
+  refreshAcctList();
+  ['mTitle','mBody','mTags'].forEach(id=>$('#'+id).addEventListener('input',autoSlug));
+  $('#slug').addEventListener('change',()=>{ coverMap={}; $('#covGrid').innerHTML=''; });
+}
+
+function toggleOvr(pid,d){ const od=$('#ovr-'+pid); const show=od.style.display==='none';
+  od.style.display=show?'block':'none'; d.querySelector('.ovrbtn').classList.toggle('act',show); }
+
+function autoSlug(){ const t=$('#mTitle').value.trim().slice(0,24)||'untitled';
+  const d=new Date(); $('#slug').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}-${t}`; }
+
+// 拖拽上传
+function bindDrop(elId, onDone){
+  const el=$('#'+elId);
+  el.ondragover=(e)=>{e.preventDefault();el.classList.add('on');};
+  el.ondragleave=()=>el.classList.remove('on');
+  el.ondrop=async(e)=>{ e.preventDefault(); el.classList.remove('on');
+    const f=e.dataTransfer.files[0]; if(!f) return;
+    el.textContent='上传中… '+(f.size/1048576).toFixed(1)+'MB';
+    const r=await new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open('PUT','/api/upload?name='+encodeURIComponent(f.name));
+      x.onload=()=>res(JSON.parse(x.responseText||'{}')); x.onerror=()=>rej(new Error('上传失败')); x.send(f); }).catch(e=>({ok:false,error:e.message}));
+    onDone(r,f); };
+  el.onclick=()=>{ const i=document.createElement('input'); i.type='file'; i.onchange=()=>i.files[0]&&el.dispatchEvent(Object.assign(new Event('drop'),{dataTransfer:{files:[i.files[0]]}})); i.click(); };
+}
+
+function fmtSize(n){ return (n/1048576).toFixed(1)+' MB'; }
+
+async function checkVidPath(){
+  const v=$('#vidPath').value.trim(); if(!v) return;
+  const r=await api('/api/checkpath',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:v})});
+  $('#vidStat').innerHTML=r.ok?`<span class="ok">✓ ${fmtSize(r.size)} · ${r.ext}</span>`:`<span class="err">✗ 文件不存在</span>`;
+}
+
+function cardFor(pf,acc){ let c=$('#card-'+pf+'-'+acc); if(c) return c;
+  c=document.createElement('div'); c.className='card'; c.id='card-'+pf+'-'+acc;
+  c.innerHTML=`<div class="st">${pf} <small>@${acc}</small></div><div class="bd"></div><div class="evt"></div>`;
+  $(curCards).appendChild(c); return c; }
+
+const STEP={start:['排队',''],filled:['已填单','ok'],warn:['需注意','warn'],draft_saved:['草稿已存','ok'],await_human:['等你点发布','wait'],done:['完成','ok'],fail:['失败','err'],progress:['日志','']};
+
+function onEvt(e){
+  if(e.type==='done'){ $('#runStat').innerHTML='<span class="ok">队列执行完毕 — 请逐个核对页面并【人工点发布】</span>'; if(curJob){curJob.close();curJob=null;} return; }
+  const c=cardFor(e.platform,e.account); const st=STEP[e.step]||[e.step,''];
+  c.classList.remove('st-ok','st-err','st-warn','st-wait');
+  if(st[1]) c.classList.add('st-'+st[1]);
+  c.querySelector('.st').innerHTML=`${e.platform} <small>@${e.account}</small> — <span class="${st[1]}">${st[0]}</span>`;
+  c._l=(c._l||[]).concat([e.msg||e.step]);
+  c.querySelector('.evt').textContent=c._l.join('\n');
+  if((e.step==='done'||e.step==='await_human')&&!c.querySelector('.paste')){
+    const p=document.createElement('div'); p.className='paste';
+    p.innerHTML=`<input placeholder="发布完成后粘贴链接（回填锚点，供数据回环）"><button>记录</button>`;
+    p.querySelector('button').onclick=async()=>{
+      const url=p.querySelector('input').value.trim(); if(!url) return;
+      const slug=lastRunSlug||$('#slug').value.trim();
+      const published={}; published[e.platform]={account:e.account,url};
+      const payload={slug,jobId:lastRunJobId,perPlatform:{[e.platform]:(lastRunPP[e.platform]||{})},published};
+      if(curCards==='cards'){ payload.videoPath=$('#vidPath').value.trim(); payload.coverPath=covers.r169||covers.r34||''; }
+      const r=await api('/api/record',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      p.querySelector('button').textContent=r.ok?'已记录 ✓':'失败';
+    };
+    c.appendChild(p);
+  }
+}
+
+async function genCovers(){
+  if(!covers.r34 && !covers.r169){ $('#covStat').innerHTML='<span class="err">先上传至少一张封面</span>'; return; }
+  $('#covStat').textContent='生成中…';
+  const r=await api('/api/covers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r34:covers.r34,r169:covers.r169,slug:$('#slug').value.trim()})});
+  if(!r.ok){ $('#covStat').innerHTML='<span class="err">'+r.error+'</span>'; return; }
+  coverMap={}; const g=$('#covGrid'); g.innerHTML='';
+  for(const [pid,v] of Object.entries(r.variants)){
+    coverMap[pid]=v.path;
+    const d=document.createElement('div'); d.style.cssText='text-align:center;font-size:11px;color:var(--dim)';
+    d.innerHTML=`<img src="/api/thumbnail?path=${encodeURIComponent(v.rel)}" style="width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"><br>${pid}<br><span class="badge">${v.w}×${v.h} ${v.srcUsed}</span>`;
+    g.appendChild(d);
+  }
+  $('#covStat').innerHTML=`<span class="ok">✓ ${Object.keys(r.variants).length} 个平台变体已生成 → content/${r.slug}/covers/</span>`;
+}
+
+const norm=(s)=>String(s||'').toLowerCase().replace(/[\s_\-·・]/g,'');
+function profOf(akey){ const a=S.accounts.find(x=>x.key===akey)||{}; return (S.profiles||[]).find(p=>p.key===a.profile)||null; }
+function matchProf(pf,name){ if(!pf||!name) return null; const n=norm(name); return [pf.label,...(pf.aliases||[])].map(norm).filter(Boolean).some(a=>n.includes(a)||a.includes(n)); }
+function setChip(pid,akey,st){
+  const c=$('#chip-'+pid+'-'+akey); if(!c) return;
+  const dot=c.querySelector('.dot'), nm=c.querySelector('.nm2');
+  dot.className='dot '+(st||'unknown');
+  try{ if(akey==='main'){ var _row=document.getElementById('row-'+pid); if(_row) _row.classList.toggle('row-out', st==='out'); } }catch(e){}
+  const a=S.accounts.find(x=>x.key===akey)||{};
+  const idn=identities[pid+':'+akey]||{};
+  const pf=profOf(akey);
+  let txt=a.label||akey;
+  if(st==='logged'&&idn.name){
+    txt+='·'+idn.name;
+    const m=matchProf(pf,idn.name);
+    if(m===false){ txt+=' ⚠'; c.title='⚠ 昵称「'+idn.name+'」与系列「'+(pf?pf.label:'未选')+'」不匹配——确认没扫错号'; c.style.borderColor='#c0392b'; }
+    else { c.title=(st==='logged'?'已登录':'')+ (idn.name?'：'+idn.name:'') + (pf?'｜系列：'+pf.label:''); c.style.borderColor=''; }
+  } else {
+    c.title = st==='out' ? '未登录（点击胶囊直接去扫码）' : (st==='probing'?'检测中…':'状态未知');
+    c.style.borderColor = st==='out' ? '#e8b4ae' : '';
+  }
+  nm.textContent=txt;
+}
+function paintAllChips(){ for(const k of Object.keys(identities)){ const [pid,akey]=k.split(':'); setChip(pid,akey,identities[k].status); } }
+async function probeOne(pid,akey){ setChip(pid,akey,'probing');
+  const r=await api('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform:pid,account:akey})}).catch(()=>({}));
+  identities[pid+':'+akey]={status:r.ok?(r.status||'unknown'):'error',name:r.name,msg:r.msg||r.error};
+  setChip(pid,akey,identities[pid+':'+akey].status); }
+async function probeAll(){
+  const pairs=[]; for(const pf of S.platforms.filter(p=>p.enabled&&p.hasAdapter))
+    for(const a of S.accounts.filter(a=>a.platforms.includes(pf.id))) pairs.push([pf.id,a.key]);
+  let i=0; for(const [pid,ak] of pairs){ i++; $('#probeStat').textContent=`探测中 ${i}/${pairs.length}（无头只读，不点任何按钮）…`; await probeOne(pid,ak); }
+  $('#probeStat').textContent='✓ 身份检测完成'; }
+async function quickLogin(akey,pid){
+  $('#probeStat').textContent='已为该账号打开 '+pid+' 登录页，扫码后回来再点身份检测…';
+  await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:akey,platform:pid})});
+  await probeOne(pid,akey); }
+function refreshAcctList(){ if(!S)return;
+  $('#acctList').innerHTML=(S.profiles||[]).map(pr=>{
+    const acs=S.accounts.filter(a=>a.profile===pr.key);
+    if(!acs.length) return '';
+    return `<div><b style="color:var(--accent)">🏷 ${pr.label}</b>　`+acs.map(a=>{
+      const ids=Object.entries(a.identity||{}).map(([p,i])=>`${p}·${i.name}`).join('，');
+      return `<b>${a.label||a.key}</b>(${a.key}${ids?'：'+ids:''})`;
+    }).join('　·　')+'</div>';
+  }).join('') || '<span class="tip">（尚无系列）</span>';
+  for(const sel of [$('#loginAcc'),$('#delAcc')]){ sel.innerHTML=''; for(const a of S.accounts){ const o=document.createElement('option'); o.value=a.key; o.textContent=(a.label||a.key)+(a.key==='main'?'（不可删）':''); sel.appendChild(o);} } }
+
+async function main(){
+  await boot();
+  bindDrop('dzV',(r,f)=>{ if(r.ok){ covers.v=r.path; $('#vidPath').value=r.path; $('#dzV').textContent='已上传：'+f.name+'（'+fmtSize(r.size)+'）'; checkVidPath(); } else $('#dzV').textContent='上传失败：'+(r.error||''); });
+  bindDrop('dzC34',(r,f)=>{ if(r.ok){ covers.r34=r.path; $('#dzC34').textContent=f.name; $('#c34s').textContent=fmtSize(r.size); genCovers(); } });
+  bindDrop('dzC16',(r,f)=>{ if(r.ok){ covers.r169=r.path; $('#dzC16').textContent=f.name; $('#c16s').textContent=fmtSize(r.size); genCovers(); } });
+  $('#btnCovers').onclick=genCovers;
+  $('#btnProbe').onclick=probeAll;
+  $('#btnAcctDel').onclick=async()=>{ if(!confirm('删除账号 '+$('#delAcc').value+' ？（其登录态目录 .session/accounts/ 保留，仅移除配置）'))return;
+    const r=await api('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'remove',key:$('#delAcc').value})});
+    if(!r.ok) return alert(r.error); location.reload(); };
+}
+
+// ---------- 新增账号向导 ----------
+function buildWizard(){
+  const sel=$('#wzProfile'); sel.innerHTML='';
+  for(const p of (S.profiles||[])){ const o=document.createElement('option'); o.value=p.key; o.textContent='🏷 '+p.label; sel.appendChild(o); }
+  const sp=$('#wzPlats'); sp.innerHTML='';
+  for(const pf of S.platforms){ const l=document.createElement('label'); l.style.cssText='margin-right:10px;font-size:13px;cursor:pointer';
+    l.innerHTML=`<input type="checkbox" class="wzp" value="${pf.id}" ${pf.id==='x'?'':'checked'}> ${pf.name}`; sp.appendChild(l); }
+  $('#btnAddProfile').onclick=async()=>{
+    const key=prompt('新系列 key（英文，如 kledushu）'); if(!key) return;
+    const label=prompt('系列名（如 可乐读书）'); if(!label) return;
+    const aliases=prompt('昵称别名（逗号分隔，各平台可能叫法；默认含系列名）：')||'';
+    const r=await api('/api/profiles',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add',key,label,aliases:aliases.split(/[,，]/).map(x=>x.trim()).filter(x=>x.length>0)})});
+    if(r.ok){ S.profiles=r.profiles; buildWizard(); } else alert(r.error);
+  };
+  $('#btnWzCreate').onclick=async()=>{
+    const plats=[...document.querySelectorAll('.wzp:checked')].map(x=>x.value);
+    const r=await api('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add',key:$('#wzKey').value.trim(),label:$('#wzLabel').value.trim()||$('#wzKey').value.trim(),profile:$('#wzProfile').value,platforms:plats})});
+    if(!r.ok) return alert(r.error);
+    S.accounts=r.accounts;
+    S.accounts.find(a=>a.key===$('#wzKey').value.trim()).profile=$('#wzProfile').value;
+    refreshAcctList();
+    $('#wz1').style.display='none'; $('#wz2').style.display='block';
+    const steps=$('#wzSteps'); steps.innerHTML='';
+    for(const pid of plats){
+      const pname=(S.platforms.find(p=>p.id===pid)||{}).name||pid;
+      const d=document.createElement('div'); d.style.cssText='padding:6px 0;border-bottom:1px solid #f1ede7;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+      d.innerHTML=`<b style="min-width:70px">${pname}</b><button class="op" style="font-size:12px;padding:2px 10px">打开登录页扫码</button><span class="res tip">待登录…</span>`;
+      const acc=$('#wzKey').value.trim();
+      d.querySelector('.op').onclick=async()=>{ await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:acc,platform:pid})});
+        d.querySelector('.res').textContent='等待扫码，自动检测中…';
+        let tries=0; const iv=setInterval(async()=>{ tries++;
+          const rr=await api('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:acc,platform:pid})}).catch(()=>({}));
+          if(rr.ok&&rr.status==='logged'){ clearInterval(iv);
+            identities[pid+':'+acc]={status:'logged',name:rr.name}; setChip(pid,acc,'logged');
+            const pf=(S.profiles||[]).find(x=>x.key===$('#wzProfile').value);
+            const m=matchProf(pf,rr.name);
+            d.querySelector('.res').innerHTML=m===false
+              ?`<span class="err">⚠ 检测到「${rr.name}」，与系列「${pf?pf.label:'?'}」不匹配——确认没扫错号！</span>`
+              :`<span class="ok">✓ 已记住：${pname} @ ${rr.name}</span>`;
+          } else if(tries>=15){ clearInterval(iv); d.querySelector('.res').innerHTML='<span class="warn">还没检测到登录，可稍后在平台行点红点胶囊重试</span>'; }
+        },6000); };
+      steps.appendChild(d);
+    }
+  };
+  $('#btnWzFinish').onclick=async()=>{ $('#wzWrap').open=false; $('#wz1').style.display='block'; $('#wz2').style.display='none'; $('#wzSteps').innerHTML=''; $('#wzKey').value=$('#wzLabel').value='';
+    const r=await api('/api/state'); S.accounts=r.accounts; S.profiles=r.profiles; location.reload(); };
+  let vt; $('#vidPath').addEventListener('input',()=>{ clearTimeout(vt); vt=setTimeout(checkVidPath,400); });
+
+  $('#btnPv').onclick=async()=>{
+    const r=await api('/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({perPlatform:buildPerPlatform()})});
+    $('#pv').style.display='block'; $('#pv').textContent=JSON.stringify(r.preview,null,2);
+  };
+
+  $('#btnRun').onclick=async()=>{
+    const sel=[]; for(const [id,row] of Object.entries(rows)) if(row.checked) for(const a of row.accounts) sel.push({platform:id,account:a,mode:row.mode});
+    if(!sel.length) return alert('先在 ③ 勾选至少一个平台');
+    const vp=$('#vidPath').value.trim()||covers.v;
+    if(!vp) return alert('请提供视频（拖拽上传或粘贴路径）');
+    const pp=buildPerPlatform();
+    const probs=collectProblems(sel,pp,true);
+    if(probs.length && !confirm('发布前自检发现 '+probs.length+' 个问题：\n\n'+probs.join('\n')+'\n\n仍要继续执行？')) return;
+    $('#cards').innerHTML=''; $('#runStat').textContent='提交中…';
+    if(Object.keys(coverMap).length===0&&(covers.r34||covers.r169)) await genCovers();
+    const body={videoPath:vp,coverPath:covers.r169||covers.r34||null,coverPaths:coverMap,perPlatform:pp,selections:sel,slug:$('#slug').value.trim()};
+    curCards='cards'; lastRunPP=body.perPlatform;
+    const r=await api('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){ $('#runStat').innerHTML='<span class="err">'+r.error+'</span>'; return; }
+    lastRunSlug=body.slug; lastRunJobId=r.jobId;
+    $('#runStat').textContent='任务已排队：'+r.jobId;
+    const es=new EventSource('/api/events?job='+r.jobId);
+    curJob=es;
+    es.onmessage=(m)=>onEvt(JSON.parse(m.data));
+  };
+
+  $('#btnLogin').onclick=async()=>{
+    const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:$('#loginAcc').value})});
+    alert(r.ok?('已打开登录页：'+r.opened.join('、')+'（在弹出的浏览器里扫码）'):('失败：'+r.error));
+  };
+  bindArticleUI();
+}
+
+// ---------- 文章发布标签页 ----------
+const ART_PLATS=[
+ {id:'wechat', name:'公众号', acc:false, note:'Markdown 全文+图片 → API 草稿箱（后台人工发布）'},
+ {id:'xiaohongshu', name:'小红书', acc:true, note:'自动切「写长文」填标题正文；失败转图文（需 md 本地图）'},
+ {id:'douyin', name:'抖音图文', acc:true, note:'图片+文案（需 md 里有本地图片）'},
+ {id:'x', name:'X', acc:true, note:'标题+摘要推文（>2800 字截断），附首图'},
+];
+function bindArticleUI(){
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('act',x===b));
+    const p=b.dataset.p;
+    $('#panel-instant').style.display=p==='instant'?'block':'none';
+    $('#panel-imagepost').style.display=p==='imagepost'?'block':'none';
+    $('#panel-article').style.display=p==='article'?'block':'none';
+    $('#panel-videoph').style.display=p==='videoph'?'block':'none';
+    $('#panel-video').style.display=p==='video'?'block':'none';
+  });
+  const box=$('#arows'); box.innerHTML='';
+  for(const ap of ART_PLATS){
+    artRows[ap.id]={checked:false, accounts:new Set(['main'])};
+    const d=document.createElement('div'); d.className='row'; d.id='arow-'+ap.id;
+    let accs='';
+    if(ap.acc){ for(const a of S.accounts.filter(x=>x.platforms.includes(ap.id))){
+      accs+=`<span class="chip pk-${a.profile||'none'}${a.key==='main'?' act':''}" data-ak="${a.key}"><span class="dot"></span>${a.label||a.key}</span>`; } }
+    d.innerHTML=`<input type="checkbox" class="ack"><span class="nm">${ap.name}</span>${accs}<small class="tip">${ap.note}</small>`;
+    d.querySelector('.ack').onchange=(e)=>artRows[ap.id].checked=e.target.checked;
+    d.querySelectorAll('.chip').forEach(ch=>{ ch.onclick=()=>{ const k=ch.dataset.ak; const r=artRows[ap.id];
+      if(r.accounts.has(k)){ if(r.accounts.size>1){ r.accounts.delete(k); ch.classList.remove('act'); } }
+      else { r.accounts.add(k); ch.classList.add('act'); } };});
+    box.appendChild(d);
+  }
+  $('#dzMd').ondragover=(e)=>{e.preventDefault();$('#dzMd').classList.add('on');};
+  $('#dzMd').ondragleave=()=>$('#dzMd').classList.remove('on');
+  $('#dzMd').ondrop=(e)=>{e.preventDefault();$('#dzMd').classList.remove('on');};
+  $('#btnMdPv').onclick=async()=>{
+    const md=$('#mdPath').value.trim(); if(!md) return alert('先粘贴 .md 绝对路径');
+    const r=await api('/api/preview-article',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mdPath:md})});
+    if(!r.ok) return $('#mdPv').innerHTML='<span class="err">'+r.error+'</span>';
+    $('#mdPv').innerHTML=`<b>${r.title}</b>（正文 ${r.bodyChars} 字，图片 ${r.images.length} 张）｜ ${r.digest.slice(0,60)}…`;
+    if(!$('#artSlug').value.trim()) $('#artSlug').value=md.split('/').pop().replace(/\.(md|markdown)$/i,'');
+  };
+  $('#btnArtRun').onclick=async()=>{
+    const md=$('#mdPath').value.trim(); if(!md) return alert('先粘贴 .md 绝对路径');
+    const sel=[]; for(const [id,r] of Object.entries(artRows)) if(r.checked) for(const a of r.accounts) sel.push({platform:id,account:a,mode:'article'});
+    if(!sel.length) return alert('勾选至少一个平台');
+    const probs=collectProblems(sel,null,false);
+    if(probs.length && !confirm('发布前自检发现 '+probs.length+' 个问题：\n\n'+probs.join('\n')+'\n\n仍要继续执行？')) return;
+    $('#acards').innerHTML=''; $('#artStat').textContent='提交中…'; curCards='acards';
+    const r=await api('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'article',mdPath:md,selections:sel,slug:$('#artSlug').value.trim()})});
+    if(!r.ok){ $('#artStat').innerHTML='<span class="err">'+r.error+'</span>'; return; }
+    lastRunSlug=$('#artSlug').value.trim(); lastRunJobId=r.jobId;
+    lastRunPP=r.perPlatform||{};
+    $('#artStat').textContent='任务已排队：'+r.jobId;
+    const es=new EventSource('/api/events?job='+r.jobId); curJob=es;
+    es.onmessage=(m)=>onEvt(JSON.parse(m.data));
+  };
+}
+
+main();
+</script>
+<script>
+/* 图片贴图：粘贴/拖拽/上传图片 → 发公众号贴图号 + X */
+(function(){
+  var imgs=[];
+  function $(s){return document.querySelector(s)}
+  function render(){ var box=$('#ipThumbs'); if(!box) return; box.innerHTML=''; imgs.forEach(function(u,i){ var d=document.createElement('div'); d.style.cssText='position:relative;width:88px;height:88px;border-radius:8px;overflow:hidden;border:1px solid var(--line)'; d.innerHTML='<img src="'+u+'" style="width:100%;height:100%;object-fit:cover">'+(i? '':'')+'<span data-i="'+i+'" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,.55);color:#fff;width:18px;height:18px;border-radius:50%;text-align:center;line-height:18px;cursor:pointer;font-size:12px">×</span>'; box.appendChild(d); }); var st=$('#ipStat'); if(st) st.textContent=imgs.length?('已添加 '+imgs.length+' 张'):''; }
+  function addFiles(files){ Array.prototype.slice.call(files).forEach(function(f){ if(!/^image\//.test(f.type)) return; var r=new FileReader(); r.onload=function(e){ imgs.push(e.target.result); render(); }; r.readAsDataURL(f); }); }
+  function bind(){
+    var drop=$('#ipDrop'), file=$('#ipFile'); if(!drop) return;
+    fetch('/api/myip').then(function(r){return r.json();}).then(function(d){ var el=document.getElementById('ipMyIP'); if(el) el.textContent = d&&d.ok ? ('当前公网出口 IP：'+d.ip+'（公众号报 40164 时，把这个 IP 加入公众号 IP 白名单）') : ''; }).catch(function(){});
+    drop.onclick=function(){ file.click(); };
+    file.onchange=function(e){ addFiles(e.target.files); file.value=''; };
+    drop.addEventListener('dragover',function(e){e.preventDefault();drop.style.borderColor='var(--accent)';});
+    drop.addEventListener('dragleave',function(){drop.style.borderColor='';});
+    drop.addEventListener('drop',function(e){e.preventDefault();drop.style.borderColor=''; if(e.dataTransfer.files) addFiles(e.dataTransfer.files);});
+    document.getElementById('ipThumbs').addEventListener('click',function(e){ if(e.target && e.target.dataset && e.target.dataset.i!=null){ imgs.splice(+e.target.dataset.i,1); render(); } });
+    document.addEventListener('paste',function(e){
+      var panel=document.getElementById('panel-imagepost'); if(!panel || panel.style.display==='none') return;
+      var items=(e.clipboardData&&e.clipboardData.items)||[]; var files=[];
+      for(var i=0;i<items.length;i++){ if(items[i].type && items[i].type.indexOf('image')===0){ var f=items[i].getAsFile(); if(f) files.push(f); } }
+      if(files.length){ e.preventDefault(); addFiles(files); }
+    });
+    document.getElementById('ipRun').onclick=async function(){
+      var st=document.getElementById('ipStatus'), out=document.getElementById('ipResult');
+      var plats=[]; if(document.getElementById('ipPlatWechat').checked) plats.push('wechat'); if(document.getElementById('ipPlatX').checked) plats.push('x'); if(document.getElementById('ipPlatDouyin') && document.getElementById('ipPlatDouyin').checked) plats.push('douyin');
+      if(!imgs.length){ st.textContent='请先粘贴/上传图片'; return; }
+      if(!plats.length){ st.textContent='至少选一个平台'; return; }
+      st.textContent='发布中…'; out.textContent='';
+      try{
+        var r=await fetch('/api/image-publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('ipTitle').value.trim(),body:document.getElementById('ipBody').value.trim(),platforms:plats,imagesDataUrl:imgs})});
+        var d=await r.json();
+        if(!d.ok){ st.innerHTML='<span style="color:var(--err)">'+d.error+'</span>'; return; }
+        st.textContent='完成';
+        out.textContent=(d.results||[]).map(function(x){ return (x.platform==='wechat'?'公众号贴图号：':(x.platform==='douyin'?'抖音图文：':'X：'))+(x.ok?('成功 '+(x.detail||'')+(x.note?(' · '+x.note):'')):('失败 '+x.error)); }).join('\n');
+      }catch(e){ st.innerHTML='<span style="color:var(--err)">'+e.message+'</span>'; }
+    };
+    document.getElementById('ipSave').onclick=async function(){
+      var st=document.getElementById('ipStatus');
+      if(!imgs.length){ st.textContent='请先粘贴/上传图片'; return; }
+      st.textContent='保存中…';
+      try{ var r=await fetch('/api/imagepost/drafts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('ipTitle').value.trim(),body:document.getElementById('ipBody').value.trim(),imagesDataUrl:imgs})}); var d=await r.json(); if(!d.ok){st.innerHTML='<span style="color:var(--err)">'+d.error+'</span>';return;} st.textContent='已保存到草稿箱'; var box=document.getElementById('ipDraftsBox'); if(box && box.style.display!=='none') loadDrafts(); }catch(e){ st.innerHTML='<span style="color:var(--err)">'+e.message+'</span>'; }
+    };
+    document.getElementById('ipDraftsBtn').onclick=function(){ var box=document.getElementById('ipDraftsBox'); if(box.style.display==='none'){ box.style.display='block'; loadDrafts(); } else { box.style.display='none'; } };
+    async function loadDrafts(){ var box=document.getElementById('ipDraftsBox'); try{ var r=await fetch('/api/imagepost/drafts'); var d=await r.json(); if(!d.ok){box.textContent='加载失败';return;} if(!d.drafts.length){box.innerHTML='<div class="tip">草稿箱为空</div>';return;} box.innerHTML=''; var btn='background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:12.5px'; d.drafts.forEach(function(x){ var row=document.createElement('div'); row.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)'; row.innerHTML='<img src="'+(x.thumb||'')+'" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(x.title||'（无标题）')+' · '+x.count+'张</div><div class="tip" style="font-size:11px">'+new Date(x.createdAt).toLocaleString()+'</div></div><button class="ipld" data-id="'+x.id+'" style="'+btn+'">载入</button><button class="ipdel" data-id="'+x.id+'" style="'+btn+';color:var(--err)">删除</button>'; box.appendChild(row); }); box.querySelectorAll('.ipld').forEach(function(bt){ bt.onclick=function(){ loadOne(bt.dataset.id); }; }); box.querySelectorAll('.ipdel').forEach(function(bt){ bt.onclick=async function(){ await fetch('/api/imagepost/drafts/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:bt.dataset.id})}); loadDrafts(); }; }); }catch(e){ box.textContent='加载失败：'+e.message; } }
+    async function loadOne(id){ var r=await fetch('/api/imagepost/drafts/load?id='+encodeURIComponent(id)); var d=await r.json(); if(!d.ok){ alert('载入失败：'+d.error); return; } imgs=d.images||[]; document.getElementById('ipTitle').value=d.title||''; document.getElementById('ipBody').value=d.body||''; render(); document.getElementById('ipStatus').textContent='已载入草稿，可直接发布'; }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
+})();
+</script>
+
+<script>
+/* 视频页交互优化：①②并排、③④全宽 + 悬浮操作条（不改 id、不碰引擎） */
+(function(){
+  function init(){
+    var pv=document.getElementById('panel-video'); if(!pv) return;
+    var cols=pv.querySelector('.cols');
+    if(cols && cols.children.length>=2){
+      var col1=cols.children[0], col2=cols.children[1];
+      var s1=[].slice.call(col1.children), s2=[].slice.call(col2.children);
+      if(s1.length>=2 && s2.length>=1){
+        var top=document.createElement('div'); top.className='cols';
+        var ca=document.createElement('div'); ca.className='col'; ca.appendChild(s1[0]);
+        var cb=document.createElement('div'); cb.className='col'; cb.appendChild(s1[1]);
+        top.appendChild(ca); top.appendChild(cb);
+        pv.insertBefore(top, cols);
+        s2.forEach(function(s){ pv.appendChild(s); });
+        pv.removeChild(cols);
+      }
+    }
+    var bar=document.createElement('div'); bar.id='vidActionFab';
+    bar.style.cssText='position:fixed;right:24px;bottom:22px;z-index:60;display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(60,40,10,.18)';
+    bar.innerHTML='<span id="vidSel" style="font-size:12.5px;color:var(--dim)">已选 0 个平台</span>'+
+      '<button id="vidPv" style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer">预览</button>'+
+      '<button id="vidRun" class="go" style="padding:9px 18px">开始分发</button>';
+    document.body.appendChild(bar);
+    function cnt(){ var n=document.querySelectorAll('#rows input[type=checkbox]:checked').length; var el=document.getElementById('vidSel'); if(el) el.textContent='已选 '+n+' 个平台'; }
+    document.getElementById('vidRun').onclick=function(){ var b=document.getElementById('btnRun'); if(b) b.click(); };
+    document.getElementById('vidPv').onclick=function(){ var b=document.getElementById('btnPv'); if(b) b.click(); };
+    document.addEventListener('change',function(e){ if(e.target && e.target.closest && e.target.closest('#rows')) cnt(); }, true);
+    function sync(){ var act=document.querySelector('.tab.act'); bar.style.display=(act&&act.dataset.p==='video')?'flex':'none'; }
+    document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click',function(){ setTimeout(sync,0); }); });
+    sync(); cnt();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else setTimeout(init,0);
+})();
+</script>
+</body>
+</html>
