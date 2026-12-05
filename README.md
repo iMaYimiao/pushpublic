@@ -1,5 +1,7 @@
 # pushpublic · 多平台发布助手
 
+<img src="./assets/banner.svg" width="100%" alt="banner" />
+
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-1.48-2EAD33?style=flat-square&logo=playwright&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)
 
 > 把一条做好的视频，半自动发到 **小红书 / 抖音 / 视频号 / B站 / YouTube / X**；

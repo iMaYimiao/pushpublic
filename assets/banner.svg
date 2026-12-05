@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="多平台发布助手">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFAF9"/><stop offset="0.6" stop-color="#F7F2EA"/><stop offset="1" stop-color="#FAF6EF"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E87E28"/><stop offset="1" stop-color="#F2A65A"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.1" cy="1.1" r="1" fill="#E87E28" opacity="0.10"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="240" fill="url(#bg)"/>
+  <rect width="1200" height="240" fill="url(#dots)"/>
+  <circle cx="1080" cy="40" r="130" fill="#E87E28" opacity="0.05"/>
+  <circle cx="1000" cy="220" r="90" fill="#E87E28" opacity="0.06"/>
+  <rect x="64" y="56" width="3" height="128" rx="1.5" fill="url(#gold)"/>
+  <text x="92" y="104" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="46" font-weight="700" fill="#0C0A09">多平台发布助手</text>
+  <text x="94" y="140" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#8A837C" letter-spacing="4">MULTI-PLATFORM PUBLISHER</text>
+  <text x="94" y="176" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16" fill="#5C554F">发布按钮永远由人点</text>
+  <g transform="translate(830, 72)"><rect width="240" height="26" rx="13" fill="#FFFFFF" stroke="#E87E28" stroke-opacity="0.28"/><text x="14" y="18" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#8A5A1E">Node.js ≥ 20</text></g><g transform="translate(830, 106)"><rect width="240" height="26" rx="13" fill="#FFFFFF" stroke="#E87E28" stroke-opacity="0.28"/><text x="14" y="18" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#8A5A1E">Playwright</text></g><g transform="translate(830, 140)"><rect width="240" height="26" rx="13" fill="#FFFFFF" stroke="#E87E28" stroke-opacity="0.28"/><text x="14" y="18" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#8A5A1E">6 platforms + WeChat</text></g>
+</svg>
